@@ -1,0 +1,32 @@
+<%# app/views/articles/index.html.erb %>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="flex justify-between items-center mb-10">
+    <h1 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">
+      Модуль Новин
+    </h1>
+    <%= link_to "Додати новий запис", new_article_path, class: "px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-[0_0_15px_rgba(79,70,229,0.3)] transition-all" %>
+  </div>
+
+  <div id="articles" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <% @articles.each do |article| %>
+      <div class="group bg-slate-800/40 border border-slate-700/50 rounded-2xl overflow-hidden hover:bg-slate-800/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)] backdrop-blur-sm">
+        <div class="p-6">
+          <div class="flex justify-between items-start mb-4">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium <%= article.status == 'Опубліковано' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-amber-500/10 text-amber-400 border border-amber-500/20' %>">
+              <%= article.status %>
+            </span>
+            <span class="text-xs text-slate-500"><%= article.created_at.strftime("%d.%m.%Y") %></span>
+          </div>
+          
+          <h2 class="text-xl font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors"><%= article.title %></h2>
+          <p class="text-slate-400 text-sm line-clamp-3 mb-6"><%= article.content %></p>
+          
+          <div class="flex gap-3 mt-auto pt-4 border-t border-slate-700/50">
+            <%= link_to "Переглянути", article, class: "text-sm font-medium text-indigo-400 hover:text-indigo-300 transition-colors" %>
+            <%= link_to "Редагувати", edit_article_path(article), class: "text-sm font-medium text-slate-400 hover:text-slate-300 transition-colors" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

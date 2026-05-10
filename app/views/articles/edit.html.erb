@@ -1,0 +1,14 @@
+<%# app/views/articles/edit.html.erb %>
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="mb-8 flex justify-between items-center">
+    <%= link_to "← Назад до запису", @article, class: "text-slate-400 hover:text-indigo-400 transition-colors font-medium" %>
+    <%= link_to "До списку", articles_path, class: "text-slate-500 hover:text-slate-300 text-sm" %>
+  </div>
+  
+  <div class="mb-10 text-center">
+    <h1 class="text-4xl font-extrabold text-white mb-3">Редагування запису</h1>
+    <p class="text-slate-400">Внесіть необхідні зміни до контенту.</p>
+  </div>
+
+  <%= render "form", article: @article %>
+</div>

@@ -1,0 +1,13 @@
+<%# app/views/articles/new.html.erb %>
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="mb-8">
+    <%= link_to "← Назад", articles_path, class: "text-slate-400 hover:text-indigo-400 transition-colors font-medium" %>
+  </div>
+  
+  <div class="mb-10 text-center">
+    <h1 class="text-4xl font-extrabold text-white mb-3">Створення нового запису</h1>
+    <p class="text-slate-400">Заповніть форму нижче, щоб додати інформацію до бази даних.</p>
+  </div>
+
+  <%= render "form", article: @article %>
+</div>

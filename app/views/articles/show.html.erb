@@ -1,0 +1,29 @@
+<%# app/views/articles/show.html.erb %>
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="mb-8 flex items-center justify-between">
+    <%= link_to "← Повернутися до списку", articles_path, class: "text-slate-400 hover:text-indigo-400 transition-colors font-medium flex items-center gap-2" %>
+    <div class="flex gap-3">
+      <%= link_to "Редагувати", edit_article_path(@article), class: "px-4 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors border border-slate-700" %>
+      <%= button_to "Видалити", @article, method: :delete, form: { data: { turbo_confirm: 'Ви впевнені?' } }, class: "px-4 py-2 rounded-lg bg-red-900/30 text-red-400 hover:bg-red-900/50 hover:text-red-300 transition-colors border border-red-900/50" %>
+    </div>
+  </div>
+
+  <article class="bg-slate-800/40 p-10 rounded-3xl border border-slate-700/50 backdrop-blur-md shadow-2xl">
+    <header class="mb-8 pb-8 border-b border-slate-700/50">
+      <div class="flex items-center gap-4 mb-4">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase <%= @article.status == 'Опубліковано' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-amber-500/10 text-amber-400' %>">
+          <%= @article.status %>
+        </span>
+        <time class="text-slate-500 text-sm"><%= @article.created_at.strftime("%B %d, %Y о %H:%M") %></time>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white leading-tight">
+        <%= @article.title %>
+      </h1>
+    </header>
+
+    <div class="prose prose-invert prose-lg max-w-none text-slate-300">
+      <%# Використовуємо simple_format для збереження абзаців тексту %>
+      <%= simple_format(@article.content) %>
+    </div>
+  </article>
+</div>
